@@ -1,0 +1,31 @@
+$kind: http-request
+name: "{{base_url}}/checkout"
+description: ""
+url: "{{base_url}}/checkout"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"recipient_name\": \"\",\r
+
+    \    \"phone\": \"081234567890\",\r
+
+    \    \"address\": \"Jl. Praktikum No. 10, Purwokerto\",\r
+
+    \    \"shipping_service_id\": 1,\r
+
+    \    \"items\": [\r
+
+    \        {\"product_id\": 5, \"quantity\": 1}\r
+
+    \    ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_token}}"
+order: 10000

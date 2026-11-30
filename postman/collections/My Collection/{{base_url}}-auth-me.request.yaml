@@ -1,0 +1,9 @@
+$kind: http-request
+name: "{{base_url}}/auth/me"
+url: "{{base_url}}/auth/me"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{customer_token}}"
+order: 4000

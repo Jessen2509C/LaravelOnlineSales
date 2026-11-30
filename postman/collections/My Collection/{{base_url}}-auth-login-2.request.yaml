@@ -1,0 +1,27 @@
+$kind: http-request
+name: "{{base_url}}/auth/login"
+description: ""
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Accept: application/json
+  content-type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \ \"email\": \"allouisiusjessen@gmail.com\",\r
+
+    \ \"password\": \"12345678\",\r
+
+    \ \"device_name\": \"Postman Praktikum\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      if (pm.response.code === 200) {
+        pm.environment.set('customer_token', pm.response.json().access_token);
+      }
+order: 9000
