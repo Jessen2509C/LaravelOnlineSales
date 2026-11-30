@@ -1,0 +1,23 @@
+$kind: http-request
+name: "{{base_url}}/auth/login"
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  accept: application/json
+  content-type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"admin@example.com\",\r
+
+    \  \"password\": \"Admin12345!\",\r
+
+    \  \"device_name\": \"Postman Praktikum\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.collectionVariables.set('admin_token', pm.response.json().access_token);
+    language: text/javascript
+order: 6000
